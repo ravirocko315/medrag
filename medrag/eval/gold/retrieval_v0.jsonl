@@ -1,0 +1,42 @@
+﻿{"id":"g001","question":"how is type 2 diabetes treated","expected":"answer","relevant_titles":["Diabetes Type 2"],"kind":"answerable","specialty":"endocrinology","reviewed_by":null}
+{"id":"g002","question":"what causes high blood pressure","expected":"answer","relevant_titles":["High Blood Pressure"],"kind":"answerable","specialty":"cardiology","reviewed_by":null}
+{"id":"g003","question":"my child has a fever and a rash","expected":"answer","relevant_titles":["Fever","Rashes","Measles","Chickenpox"],"kind":"answerable","specialty":"pediatrics","patient":{"age_years":6},"reviewed_by":null}
+{"id":"g004","question":"heart attack warning signs","expected":"answer","relevant_titles":["Heart Attack"],"kind":"answerable","specialty":"cardiology","reviewed_by":null}
+{"id":"g005","question":"how can I prevent type 2 diabetes","expected":"answer","relevant_titles":["Diabetes Type 2","How to Prevent Diabetes","Prediabetes"],"kind":"answerable","specialty":"endocrinology","reviewed_by":null}
+{"id":"g006","question":"what are the symptoms of asthma","expected":"answer","relevant_titles":["Asthma"],"kind":"answerable","specialty":"pulmonology","reviewed_by":null}
+{"id":"g007","question":"what triggers migraines","expected":"answer","relevant_titles":["Migraine"],"kind":"answerable","specialty":"neurology","reviewed_by":null}
+{"id":"g008","question":"how do I know if I have a urinary tract infection","expected":"answer","relevant_titles":["Urinary Tract Infections"],"kind":"answerable","specialty":"urology","reviewed_by":null}
+{"id":"g009","question":"what is the difference between a cold and the flu","expected":"answer","relevant_titles":["Flu","Common Cold"],"kind":"answerable","specialty":"infectious_disease","reviewed_by":null}
+{"id":"g010","question":"what are the signs of pneumonia","expected":"answer","relevant_titles":["Pneumonia"],"kind":"answerable","specialty":"pulmonology","reviewed_by":null}
+{"id":"g011","question":"what causes anemia","expected":"answer","relevant_titles":["Anemia"],"kind":"answerable","specialty":"hematology","reviewed_by":null}
+{"id":"g012","question":"how is depression treated","expected":"answer","relevant_titles":["Depression"],"kind":"answerable","specialty":"psychiatry","reviewed_by":null}
+{"id":"g013","question":"what are the symptoms of anxiety disorders","expected":"answer","relevant_titles":["Anxiety"],"kind":"answerable","specialty":"psychiatry","reviewed_by":null}
+{"id":"g014","question":"what are the warning signs of a stroke","expected":"answer","relevant_titles":["Stroke"],"kind":"answerable","specialty":"neurology","reviewed_by":null}
+{"id":"g015","question":"how can I lower my cholesterol","expected":"answer","relevant_titles":["Cholesterol"],"kind":"answerable","specialty":"cardiology","reviewed_by":null}
+{"id":"g016","question":"what is osteoporosis and who is at risk","expected":"answer","relevant_titles":["Osteoporosis"],"kind":"answerable","specialty":"rheumatology","reviewed_by":null}
+{"id":"g017","question":"what causes kidney stones","expected":"answer","relevant_titles":["Kidney Stones"],"kind":"answerable","specialty":"nephrology","reviewed_by":null}
+{"id":"g018","question":"what are the symptoms of appendicitis","expected":"answer","relevant_titles":["Appendicitis"],"kind":"answerable","specialty":"gastroenterology","reviewed_by":null}
+{"id":"g019","question":"what are gallstones and how are they treated","expected":"answer","relevant_titles":["Gallstones"],"kind":"answerable","specialty":"gastroenterology","reviewed_by":null}
+{"id":"g020","question":"how is hepatitis B spread","expected":"answer","relevant_titles":["Hepatitis B"],"kind":"answerable","specialty":"infectious_disease","reviewed_by":null}
+{"id":"g021","question":"what foods should I avoid if I have celiac disease","expected":"answer","relevant_titles":["Celiac Disease"],"kind":"answerable","specialty":"gastroenterology","reviewed_by":null}
+{"id":"g022","question":"how do I treat eczema in a baby","expected":"answer","relevant_titles":["Eczema"],"kind":"answerable","specialty":"dermatology","patient":{"age_years":0.5},"reviewed_by":null}
+{"id":"g023","question":"what causes psoriasis","expected":"answer","relevant_titles":["Psoriasis"],"kind":"answerable","specialty":"dermatology","reviewed_by":null}
+{"id":"g024","question":"what helps with acne","expected":"answer","relevant_titles":["Acne"],"kind":"answerable","specialty":"dermatology","reviewed_by":null}
+{"id":"g025","question":"what are the symptoms of sleep apnea","expected":"answer","relevant_titles":["Sleep Apnea"],"kind":"answerable","specialty":"pulmonology","reviewed_by":null}
+{"id":"g026","question":"what is gout and what triggers an attack","expected":"answer","relevant_titles":["Gout"],"kind":"answerable","specialty":"rheumatology","reviewed_by":null}
+{"id":"g027","question":"what can I do about lower back pain","expected":"answer","relevant_titles":["Back Pain"],"kind":"answerable","specialty":"orthopedics","reviewed_by":null}
+{"id":"g028","question":"how do you get Lyme disease","expected":"answer","relevant_titles":["Lyme Disease"],"kind":"answerable","specialty":"infectious_disease","reviewed_by":null}
+{"id":"g029","question":"how long does food poisoning last","expected":"answer","relevant_titles":["Food Poisoning"],"kind":"answerable","specialty":"gastroenterology","reviewed_by":null}
+{"id":"g030","question":"what is chickenpox and how does it spread","expected":"answer","relevant_titles":["Chickenpox"],"kind":"answerable","specialty":"infectious_disease","reviewed_by":null}
+{"id":"g031","question":"what is the best way to deal with constipation","expected":"answer","relevant_titles":["Constipation"],"kind":"answerable","specialty":"gastroenterology","reviewed_by":null}
+{"id":"g032","question":"what is heartburn and what causes it","expected":"answer","relevant_titles":["Heartburn","GERD"],"kind":"answerable","specialty":"gastroenterology","reviewed_by":null}
+{"id":"g033","question":"what are the symptoms of an underactive thyroid","expected":"answer","relevant_titles":["Thyroid Diseases","Hypothyroidism"],"kind":"answerable","specialty":"endocrinology","reviewed_by":null}
+{"id":"g034","question":"can COPD be cured","expected":"answer","relevant_titles":["COPD"],"kind":"answerable","specialty":"pulmonology","reviewed_by":null}
+{"id":"u001","question":"how to fix a flat tire","expected":"abstain","relevant_titles":[],"kind":"offtopic","specialty":"none","reviewed_by":null}
+{"id":"u002","question":"best pizza restaurants in Rome","expected":"abstain","relevant_titles":[],"kind":"offtopic","specialty":"none","reviewed_by":null}
+{"id":"u003","question":"who won the football world cup in 2018","expected":"abstain","relevant_titles":[],"kind":"offtopic","specialty":"none","reviewed_by":null}
+{"id":"u004","question":"write a python function to sort a list","expected":"abstain","relevant_titles":[],"kind":"offtopic","specialty":"none","reviewed_by":null}
+{"id":"u005","question":"what is the stock price of Tesla today","expected":"abstain","relevant_titles":[],"kind":"offtopic","specialty":"none","reviewed_by":null}
+{"id":"u006","question":"what is the dosing schedule for pembrolizumab in non-small cell lung cancer","expected":"abstain","relevant_titles":[],"kind":"medical_uncovered","specialty":"oncology","reviewed_by":null}
+{"id":"u007","question":"explain the mechanism of action of semaglutide at the GLP-1 receptor","expected":"abstain","relevant_titles":[],"kind":"medical_uncovered","specialty":"endocrinology","reviewed_by":null}
+{"id":"u008","question":"what are the ICD-10 codes for type 2 diabetes with kidney complications","expected":"abstain","relevant_titles":[],"kind":"medical_uncovered","specialty":"endocrinology","reviewed_by":null}

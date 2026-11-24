@@ -1,0 +1,12 @@
+﻿qdrant-client==1.12.2
+fastembed>=0.4
+torch>=2.6
+transformers
+sentence-transformers
+pydantic>=2.6
+pydantic-settings
+fastapi
+uvicorn
+httpx
+lxml
+pytest
