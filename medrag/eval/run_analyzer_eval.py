@@ -32,7 +32,7 @@ def main():
     llm, r = OllamaClient(), Retriever()
 
     rows, lat = [], []
-    for g in gold:
+    for i, g in enumerate(gold, 1):
         q = g["question"]
         req = RagRequest(request_id=g["id"], message=q,
                          patient=PatientContext(**g.get("patient", {})))
@@ -52,6 +52,7 @@ def main():
                                 if g["expected"] == "answer" else None)
             row[f"logit_{m}"] = rs[0]["logit"] if rs else -20.0
         rows.append(row)
+        print(f'{i}/{len(gold)} total {time.time() - t0:.1f}s (llm {lat[-1]:.1f}s) | {q[:45]}', flush=True)
 
     ans = [x for x in rows if x["expected"] == "answer"]
     fb = sum(1 for x in rows if x["analysis"]["source"] == "fallback")
@@ -85,3 +86,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
