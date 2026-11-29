@@ -1,9 +1,15 @@
-﻿import torch
+import torch
 from transformers import AutoTokenizer, AutoModel
 from fastembed import SparseTextEmbedding
 from medrag.config import settings
 
 DEV = "cuda" if torch.cuda.is_available() else "cpu"
+if DEV != "cuda":
+    _msg = ("CUDA not available: models will run on CPU (about 10x slower). "
+            "Install torch from the cu126 index (see README).")
+    if settings.require_cuda:
+        raise RuntimeError(_msg + " MEDRAG_REQUIRE_CUDA is set, so refusing to start.")
+    print("WARNING:", _msg)
 
 class DenseEmbedder:
     """MedCPT is asymmetric: queries and articles use different encoders."""
