@@ -8,7 +8,7 @@ from medrag.config import settings
 from medrag.ingest import index as ix
 from medrag.ingest.chunking import chunk_sections, approx_tokens
 from medrag.ingest.sources import medlineplus as mp
-from medrag.retrieval.embedder import DenseEmbedder, SparseEmbedder
+from medrag.retrieval.embedder import DenseEmbedder, SparseEmbedder, DEV
 
 
 def main():
@@ -32,6 +32,7 @@ def main():
     toks = [approx_tokens(c.text) for c in chunks]
     print(f"topics accepted: {len(docs)} | rejected: {dict(rejected)}")
     print(f"chunks: {len(chunks)} | tokens avg {mean(toks):.0f}, max {max(toks):.0f}")
+    print(f"embedding device: {DEV}")
 
     client = QdrantClient(url=settings.qdrant_url)
     if client.collection_exists(args.collection):
@@ -45,6 +46,15 @@ def main():
 
     n = client.count(args.collection, exact=True).count
     print(f"collection {args.collection} now has {n} points")
+
+    problems = ix.verify_collection(client, args.collection, expected=len(chunks))
+    if problems:
+        print("VERIFY FAILED:")
+        for p in problems:
+            print("  -", p)
+        raise SystemExit("Not promoting. Fix the problems above first.")
+    print("verify OK")
+
     if args.promote:
         ix.promote(client, args.collection, settings.live_alias)
         print(f"alias {settings.live_alias} -> {args.collection}")

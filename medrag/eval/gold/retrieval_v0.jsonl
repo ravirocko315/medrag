@@ -26,7 +26,7 @@
 {"id":"g026","question":"what is gout and what triggers an attack","expected":"answer","relevant_titles":["Gout"],"kind":"answerable","specialty":"rheumatology","reviewed_by":null}
 {"id":"g027","question":"what can I do about lower back pain","expected":"answer","relevant_titles":["Back Pain"],"kind":"answerable","specialty":"orthopedics","reviewed_by":null}
 {"id":"g028","question":"how do you get Lyme disease","expected":"answer","relevant_titles":["Lyme Disease"],"kind":"answerable","specialty":"infectious_disease","reviewed_by":null}
-{"id":"g029","question":"how long does food poisoning last","expected":"answer","relevant_titles":["Food Poisoning"],"kind":"answerable","specialty":"gastroenterology","reviewed_by":null}
+{"id":"g029","question":"how long does food poisoning last","expected":"answer","relevant_titles":["Foodborne Illness"],"kind":"answerable","specialty":"gastroenterology","reviewed_by":null}
 {"id":"g030","question":"what is chickenpox and how does it spread","expected":"answer","relevant_titles":["Chickenpox"],"kind":"answerable","specialty":"infectious_disease","reviewed_by":null}
 {"id":"g031","question":"what is the best way to deal with constipation","expected":"answer","relevant_titles":["Constipation"],"kind":"answerable","specialty":"gastroenterology","reviewed_by":null}
 {"id":"g032","question":"what is heartburn and what causes it","expected":"answer","relevant_titles":["Heartburn","GERD"],"kind":"answerable","specialty":"gastroenterology","reviewed_by":null}
@@ -40,3 +40,4 @@
 {"id":"u006","question":"what is the dosing schedule for pembrolizumab in non-small cell lung cancer","expected":"abstain","relevant_titles":[],"kind":"medical_uncovered","specialty":"oncology","reviewed_by":null}
 {"id":"u007","question":"explain the mechanism of action of semaglutide at the GLP-1 receptor","expected":"abstain","relevant_titles":[],"kind":"medical_uncovered","specialty":"endocrinology","reviewed_by":null}
 {"id":"u008","question":"what are the ICD-10 codes for type 2 diabetes with kidney complications","expected":"abstain","relevant_titles":[],"kind":"medical_uncovered","specialty":"endocrinology","reviewed_by":null}
+

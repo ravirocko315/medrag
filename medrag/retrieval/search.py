@@ -63,7 +63,7 @@ class Retriever:
 
     def retrieve(self, req: RagRequest, queries: list[str] | None = None,
                  rerank_query: str | None = None, k_final: int = 8,
-                 per_doc_cap: int = 3, pool_per_query: int = 30) -> list[dict]:
+                 per_doc_cap: int = 3, pool_per_query: int = 100) -> list[dict]:
         # `queries` (original + rewrites + synonym queries) boost RECALL.
         # `rerank_query` (the clarified question) decides the final ORDER.
         queries = queries or [req.message]
@@ -75,8 +75,8 @@ class Retriever:
         for dv, sv in zip(dvs, svs):
             pts = self.client.query_points(
                 settings.live_alias,
-                prefetch=[models.Prefetch(query=dv, using="dense", limit=60, filter=flt),
-                          models.Prefetch(query=_sv(sv), using="bm25", limit=60, filter=flt)],
+                prefetch=[models.Prefetch(query=dv, using="dense", limit=max(60, pool_per_query), filter=flt),
+                          models.Prefetch(query=_sv(sv), using="bm25", limit=max(60, pool_per_query), filter=flt)],
                 query=models.FusionQuery(fusion=models.Fusion.RRF),
                 limit=pool_per_query, with_payload=True,
             ).points
@@ -101,3 +101,5 @@ class Retriever:
             if len(out) == k_final:
                 break
         return out
+
+

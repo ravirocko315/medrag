@@ -1,10 +1,10 @@
 {
- "min_relevance_logit": -3.014,
- "min_relevance_score": 0.04678,
+ "min_relevance_logit": -2.055,
+ "min_relevance_score": 0.11356,
  "n_answerable": 34,
  "n_offtopic": 5,
  "n_hard_negatives": 3,
- "kb_collection": "med_kb_v2",
- "date": "2026-11-24",
+ "kb_collection": "med_kb_v3",
+ "date": "2026-11-29",
  "reviewed_by": null
 }
