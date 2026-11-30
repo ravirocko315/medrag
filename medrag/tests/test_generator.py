@@ -1,4 +1,4 @@
-﻿import json
+import json
 
 from medrag.gen.generator import SCHEMA, generate
 from medrag.llm.base import LLMError
@@ -31,7 +31,7 @@ def chunks(n=3, size=0):
 
 
 def req(msg="What are hemorrhoids?", patient=None, allow_dose=False):
-    return RagRequest(request_id="t1", message=msg, history=[], patient=patient,
+    return RagRequest(request_id="t1", message=msg, history=[], patient=patient or PatientContext(),
                       policy=RagPolicy(allow_label_dosing_text=allow_dose))
 
 
