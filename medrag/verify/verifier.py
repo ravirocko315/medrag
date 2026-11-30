@@ -1,4 +1,4 @@
-﻿"""Step 8: verify a Draft before any user sees it.
+"""Step 8: verify a Draft before any user sees it.
 
 Trust model:
  - The draft was written by a model that read untrusted text; the judge model also
@@ -13,7 +13,7 @@ import re
 
 from pydantic import BaseModel
 
-from medrag.gen.generator import DOSE_RE, Draft, DraftBlock
+from medrag.gen.generator import BlockKind, DOSE_RE, Draft, DraftBlock
 from medrag.llm.base import LLMClient, LLMError
 from medrag.schemas import RagRequest
 
@@ -43,6 +43,7 @@ _TAG = re.compile(r"<(/?)(source|question|claim)", re.I)
 class BlockVerdict(BaseModel):
     text: str
     chunk_ids: list[str]
+    kind: BlockKind = "what_to_do"
     ok: bool
     reasons: list[str] = []
 
@@ -218,10 +219,11 @@ def verify(judge: LLMClient, req: RagRequest, draft: Draft, *, max_tokens: int =
         reasons = check_block(b, by_id, req.patient, allow)
         if not reasons:
             reasons = _judge_block(judge, req, b, by_id, max_tokens)
-        verdicts.append(BlockVerdict(text=b.text, chunk_ids=b.chunk_ids,
+        verdicts.append(BlockVerdict(text=b.text, chunk_ids=b.chunk_ids, kind=b.kind,
                                      ok=not reasons, reasons=reasons))
 
-    ok_blocks = [DraftBlock(text=v.text, chunk_ids=v.chunk_ids) for v in verdicts if v.ok]
+    ok_blocks = [DraftBlock(text=v.text, chunk_ids=v.chunk_ids, kind=v.kind)
+                 for v in verdicts if v.ok]
     if not ok_blocks:
         return Verified(ok=False, abstain_reason="no_block_verified",
                         verdicts=verdicts, judge_model=jm)

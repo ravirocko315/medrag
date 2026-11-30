@@ -1,6 +1,5 @@
-﻿"""Thin internal HTTP surface for the platform backend.
+"""Internal HTTP surface for the platform backend.
 
-NOT a chatbot: there is no answer generation yet.
 Trust model:
   * tenant / policy come ONLY from headers set by the platform backend,
     and only if the caller presents the shared internal token.
@@ -98,15 +97,26 @@ def trusted_policy(
     x_internal_token: str | None = Header(default=None),
     x_tenant_id: str | None = Header(default=None),
     x_emergency_number: str | None = Header(default=None),
+    x_allow_dosing: str | None = Header(default=None),
+    x_min_evidence_tier: int | None = Header(default=None),
 ) -> RagPolicy:
     _authenticate(x_internal_token)
     if not x_tenant_id or not _TENANT_RE.fullmatch(x_tenant_id):
         raise HTTPException(400, "missing or invalid X-Tenant-Id")
-    fields = {"tenant_id": x_tenant_id}
+    fields: dict = {"tenant_id": x_tenant_id}
     if x_emergency_number is not None:
         if not _NUMBER_RE.fullmatch(x_emergency_number):
             raise HTTPException(400, "invalid X-Emergency-Number")
         fields["emergency_number"] = x_emergency_number
+    if x_allow_dosing is not None:
+        v = x_allow_dosing.strip().lower()
+        if v not in ("true", "false"):
+            raise HTTPException(400, "invalid X-Allow-Dosing")
+        fields["allow_label_dosing_text"] = v == "true"
+    if x_min_evidence_tier is not None:
+        if not (1 <= x_min_evidence_tier <= 4):
+            raise HTTPException(400, "invalid X-Min-Evidence-Tier")
+        fields["min_evidence_tier"] = x_min_evidence_tier
     return RagPolicy(**fields)
 
 
@@ -240,3 +250,32 @@ def retrieve(
         type="retrieval", request_id=req.request_id, kb=svc.kb_info,
         chunks=[_chunk_out(c) for c in kept],
         citations=[_citation(c) for c in kept])
+
+
+@app.post("/v1/answer", response_model=RagResponse)
+def answer(
+    body: ApiRequest,
+    policy: RagPolicy = Depends(trusted_policy),
+    svc: RetrievalService | None = Depends(get_service),
+) -> RagResponse:
+    """Full safety-gated RAG pipeline: prescreen -> analyze -> retrieve -> generate -> verify."""
+    req = to_rag_request(body, policy)
+
+    hit = run_prescreen(req)
+    if hit is not None:
+        return _escalate(req, policy, hit)
+
+    if svc is None:
+        raise HTTPException(503, "retrieval service not initialised")
+    problems = svc.kb_problems()
+    if problems:
+        log.error("answer blocked, KB unhealthy request_id=%s: %s",
+                  req.request_id, "; ".join(problems))
+        raise HTTPException(503, "knowledge base unhealthy")
+    if svc.gen_llm is None or svc.judge_llm is None:
+        raise HTTPException(503, "answer generation not configured")
+    try:
+        return svc.answer(req)
+    except Exception as e:
+        log.error("answer pipeline failed request_id=%s error=%s", req.request_id, type(e).__name__)
+        raise HTTPException(503, "answer backend unavailable") from None

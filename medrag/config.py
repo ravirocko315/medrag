@@ -1,4 +1,4 @@
-﻿from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
@@ -20,6 +20,13 @@ class Settings(BaseSettings):
 
     # Fail fast instead of silently running the models on CPU.
     require_cuda: bool = False
+
+    # LLM settings (Ollama by default; override via MEDRAG_* env vars).
+    ollama_url: str = "http://localhost:11434"
+    generator_model: str = "qwen2.5:7b"
+    judge_model: str = "llama3.1:8b"
+    llm_num_ctx: int = 8192
+    llm_timeout: float = 180.0
 
 
 settings = Settings()
